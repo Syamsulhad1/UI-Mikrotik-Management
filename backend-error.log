@@ -1,0 +1,19 @@
+c:\Users\assya\Documents\Syamsul\semester 4\nikabel\nirkabel 10\node_modules\node-routeros\dist\connector\Receiver.js:250
+            throw new RosException_1.RosException('UNREGISTEREDTAG');
+            ^
+
+RosException: Received data on unregistered tag. This is an error on this API itself and shouldn't have happened.
+    at Receiver.sendTagData (c:\Users\assya\Documents\Syamsul\semester 4\nikabel\nirkabel 10\node_modules\node-routeros\dist\connector\Receiver.js:250:19)
+    at process (c:\Users\assya\Documents\Syamsul\semester 4\nikabel\nirkabel 10\node_modules\node-routeros\dist\connector\Receiver.js:221:34)
+    at Receiver.processSentence (c:\Users\assya\Documents\Syamsul\semester 4\nikabel\nirkabel 10\node_modules\node-routeros\dist\connector\Receiver.js:236:13)
+    at Receiver.processRawData (c:\Users\assya\Documents\Syamsul\semester 4\nikabel\nirkabel 10\node_modules\node-routeros\dist\connector\Receiver.js:164:26)
+    at Connector.onData (c:\Users\assya\Documents\Syamsul\semester 4\nikabel\nirkabel 10\node_modules\node-routeros\dist\connector\Connector.js:198:23)
+    at Socket.emit (node:events:509:28)
+    at addChunk (node:internal/streams/readable:563:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    at Readable.push (node:internal/streams/readable:394:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23) {
+  errno: 'UNREGISTEREDTAG'
+}
+
+Node.js v24.15.0

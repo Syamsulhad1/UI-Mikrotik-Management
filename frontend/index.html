@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manajemen Hotspot MikroTik</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="login-page" id="loginPage" aria-labelledby="login-title">
+        <form class="login-card" id="loginForm" autocomplete="off">
+          <div class="login-icon">
+            <i data-lucide="router"></i>
+          </div>
+          <p class="eyebrow">RouterOS Hotspot</p>
+          <h1 id="login-title">Login MikroTik</h1>
+          <p>Masuk menggunakan username dan password MikroTik yang memiliki akses API.</p>
+
+          <label class="field">
+            <span>Username</span>
+            <input id="loginUsername" name="username" type="text" placeholder="contoh: api-hotspot" required />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <div class="password-control">
+              <input id="loginPassword" name="password" type="password" placeholder="Masukkan password" required />
+              <button class="icon-button" type="button" id="toggleLoginPassword" title="Tampilkan password">
+                <i data-lucide="eye"></i>
+              </button>
+            </div>
+          </label>
+
+          <button class="primary-button" type="submit">
+            <i data-lucide="log-in"></i>
+            Masuk
+          </button>
+
+          <p class="login-message" id="loginMessage" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="workspace hidden" id="dashboardPage" aria-labelledby="page-title">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">RouterOS Hotspot</p>
+            <h1 id="page-title">Manajemen Pengguna Hotspot MikroTik</h1>
+          </div>
+          <div class="topbar-actions">
+            <div class="connection-badge" title="Status koneksi backend">
+              <i data-lucide="server"></i>
+              <span id="connectionStatus">Belum terhubung</span>
+            </div>
+            <button class="secondary-button" type="button" id="logoutButton">
+              <i data-lucide="log-out"></i>
+              Keluar
+            </button>
+          </div>
+        </header>
+
+        <section class="content-grid">
+          <form class="user-form" id="hotspotForm" autocomplete="off">
+            <div class="form-header">
+              <div>
+                <h2 id="formTitle">Tambah Pengguna</h2>
+                <p>Atur username, password, serta limit download dan upload.</p>
+              </div>
+              <button class="icon-button hidden" type="button" id="cancelEditButton" title="Batal edit">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+
+            <input type="hidden" id="editingId" />
+
+            <label class="field">
+              <span>Username</span>
+              <input id="username" name="username" type="text" placeholder="contoh: siswa01" required />
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <div class="password-control">
+                <input id="password" name="password" type="password" placeholder="Masukkan password" required />
+                <button class="icon-button" type="button" id="togglePassword" title="Tampilkan password">
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+            </label>
+
+            <div class="speed-grid">
+              <label class="field">
+                <span>Download</span>
+                <div class="input-addon">
+                  <input id="downloadSpeed" name="downloadSpeed" type="number" min="1" value="5" required />
+                  <span>Mbps</span>
+                </div>
+              </label>
+
+              <label class="field">
+                <span>Upload</span>
+                <div class="input-addon">
+                  <input id="uploadSpeed" name="uploadSpeed" type="number" min="1" value="2" required />
+                  <span>Mbps</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button class="primary-button" type="submit">
+                <i data-lucide="save"></i>
+                <span id="submitLabel">Simpan Pengguna</span>
+              </button>
+              <button class="secondary-button" type="reset">
+                <i data-lucide="rotate-ccw"></i>
+                Reset
+              </button>
+            </div>
+          </form>
+
+          <section class="table-panel" aria-labelledby="table-title">
+            <div class="table-toolbar">
+              <div>
+                <h2 id="table-title">Daftar Pengguna</h2>
+                <p id="userCount">0 pengguna hotspot</p>
+              </div>
+              <button class="secondary-button" type="button" id="refreshButton">
+                <i data-lucide="refresh-cw"></i>
+                Refresh
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Password</th>
+                    <th>Download</th>
+                    <th>Upload</th>
+                    <th class="action-col">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="empty-state hidden" id="emptyState">
+              <i data-lucide="users"></i>
+              <p>Belum ada pengguna hotspot.</p>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <template id="actionButtonsTemplate">
+      <div class="row-actions">
+        <button class="icon-button edit-action" type="button" title="Edit pengguna">
+          <i data-lucide="pencil"></i>
+        </button>
+        <button class="icon-button danger delete-action" type="button" title="Hapus pengguna">
+          <i data-lucide="trash-2"></i>
+        </button>
+      </div>
+    </template>
+  </body>
+</html>
